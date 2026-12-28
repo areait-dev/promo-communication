@@ -718,8 +718,11 @@ main { min-height: 60vh; position: relative; }
 .acc-azz { background: var(--blu-100); } .acc-corallo { background: var(--rosso-300); }
 /* linguetta chiusa */
 .acc-tab { position: absolute; inset: 0; width: 58px; padding: 18px 0; border: 0; background: transparent; color: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: space-between; transition: opacity var(--dur-fast) linear; z-index: 2; }
-.acc-tab:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
-.acc-p.is-open .acc-tab { opacity: 0; pointer-events: none; }
+.acc-tab:focus-visible { outline: 3px solid currentColor; outline-offset: -3px; }
+.acc-tab[aria-selected="true"] { opacity: 0; pointer-events: none; }
+/* la linguetta aperta e' l'unica raggiungibile con Tab: col focus resta il contorno, senza il testo sopra al pannello */
+.acc-tab[aria-selected="true"]:focus-visible { opacity: 1; }
+.acc-tab[aria-selected="true"]:focus-visible > span { visibility: hidden; }
 .acc-v { writing-mode: vertical-rl; transform: rotate(180deg); font: 700 24px/1 var(--font-display); letter-spacing: -.01em; white-space: nowrap; transition: transform var(--dur-base) var(--ease-out); }
 .acc-tab:hover .acc-v { transform: rotate(180deg) translateY(6px); }
 .acc-ini { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--blu-notte); color: #fff; font: 700 14px/1 var(--font-display); letter-spacing: -.02em; transition: transform var(--dur-base) var(--ease-pop); }
@@ -768,7 +771,7 @@ main { min-height: 60vh; position: relative; }
 
 /* colori del riferimento + sottotoni (il sottotono colora il riquadro immagine) */
 .acc { --ink-ref: #150C0F; }
-.acc .acc-p { color: var(--ink-ref); }
+.acc .acc-p, .acc .acc-tab { color: var(--ink-ref); }
 .acc .acc-blu   { background: #FF2803; --under: #DE3518; }
 .acc .acc-el    { background: #F9B71B; --under: #DE9F12; }
 .acc .acc-rosa  { background: #1795F0; --under: #1280D0; }
@@ -859,12 +862,17 @@ main { min-height: 60vh; position: relative; }
 .acc .acc-corallo { background: var(--blu-700); --under: var(--blu-600); color: #fff; }
 .acc .acc-corallo .acc-list li { border-color: rgba(255,255,255,.7); }
 .acc .acc-corallo .acc-more .hl::after { background: var(--Red); }
+/* le linguette stanno nel tablist, fuori dalle schede: dalla classe colore prendono solo il testo */
+.acc .acc-tab { background: transparent; }
 
 /* 3 colonne: il pannello aperto occupa le prime due, le linguette chiuse si dividono la terza */
 @media (min-width: 961px) {
   .acc .acc-p { flex: 1 1 0; }
   .acc .acc-p.is-open { flex: 0 0 66.6667%; order: -1; }
   .acc-tab { width: 100%; }
+  .acc-tabs { position: absolute; inset: 0; pointer-events: none; }
+  .acc .acc-tab { pointer-events: auto; transition: left 1.2s var(--ease-out), width 1.2s var(--ease-out), opacity var(--dur-fast) linear; }
+  .acc .acc-tab[aria-selected="true"] { pointer-events: none; }
   .acc-b { min-width: calc((100vw) * .6667); }
   .acc-bottom { grid-template-columns: 1fr 1fr; gap: 28px; }
   .acc-img { aspect-ratio: auto; height: 100%; min-height: 380px; }
@@ -875,7 +883,15 @@ main { min-height: 60vh; position: relative; }
   .acc { position: relative; display: block; }
   .acc .acc-p, .acc .acc-p.is-open { position: absolute; top: 0; bottom: 0; flex: none; order: 0; transition: left 1.2s var(--ease-out), width 1.2s var(--ease-out); }
 }
-@media (min-width: 961px) and (prefers-reduced-motion: reduce) { .acc .acc-p, .acc .acc-p.is-open { transition: none; } }
+@media (min-width: 961px) and (prefers-reduced-motion: reduce) { .acc .acc-p, .acc .acc-p.is-open, .acc .acc-tab { transition: none; } }
+/* mobile: schede e linguette condividono le righe di una griglia, cosi' ogni linguetta segue la sua scheda */
+@media (max-width: 960px) {
+  .acc { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(var(--n), auto); }
+  .acc-p { grid-column: 1; }
+  .acc-tabs { grid-column: 1; grid-row: 1 / -1; display: grid; grid-template-rows: subgrid; pointer-events: none; }
+  .acc .acc-tab { grid-column: 1; position: relative; align-self: start; pointer-events: auto; }
+  .acc .acc-tab[aria-selected="true"] { pointer-events: none; }
+}
 
 /* ===== Portfolio a ruota: card a forma di fumetto disposte su un arco ===== */
 .wh-sec { background: var(--surface-alt); padding: var(--space-24) 0 var(--space-12); overflow: hidden; }
@@ -1825,10 +1841,10 @@ html .mmenu .bigstar path, html[data-theme] .mmenu .bigstar path { fill: none !i
   .acc-b { position: absolute !important; top: 0; left: 0; right: 0; bottom: auto !important; }
   .acc-tab { height: 64px; bottom: auto; }
   .acc-tab .acc-v, .acc-tab .acc-ini { transition: transform .35s var(--ease-out); }
-  .acc-p.is-opening .acc-tab { opacity: 1 !important; }
-  .acc-p.is-opening .acc-ini { transform: scale(1.12); }
-  .acc-p.is-opening .acc-v { transform: translateX(6px); }
-  .acc-p.is-open:not(.is-opening) .acc-tab { transition: opacity .3s linear; }
+  .acc-tab.is-opening { opacity: 1 !important; }
+  .acc-tab.is-opening .acc-ini { transform: scale(1.12); }
+  .acc-tab.is-opening .acc-v { transform: translateX(6px); }
+  .acc .acc-tab[aria-selected="true"]:not(.is-opening) { transition: opacity .3s linear; }
   .acc-p.is-open .acc-b { transition: opacity .6s linear .75s, visibility 0s !important; }
 }
 
