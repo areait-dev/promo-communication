@@ -862,6 +862,8 @@ main { min-height: 60vh; position: relative; }
 .acc .acc-corallo { background: var(--blu-700); --under: var(--blu-600); color: #fff; }
 .acc .acc-corallo .acc-list li { border-color: rgba(255,255,255,.7); }
 .acc .acc-corallo .acc-more .hl::after { background: var(--Red); }
+/* Digital & Web aperta: sotto il testo a 16px un rosso piu' scuro (bianco 5,8:1); la linguetta chiusa resta rosso del marchio */
+.acc .acc-el .acc-b { background: var(--rosso-600); }
 /* le linguette stanno nel tablist, fuori dalle schede: dalla classe colore prendono solo il testo */
 .acc .acc-tab { background: transparent; }
 
