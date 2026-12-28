@@ -994,6 +994,8 @@ main { min-height: 60vh; position: relative; }
   [data-view="chi-siamo"] .big-bubble .bulb-box { flex: 0 0 auto; height: 200px; padding: 0; }
   [data-view="chi-siamo"] .big-bubble .bulb-box svg { height: 200px; width: auto; }
 }
+/* schermi stretti: con 48px di padding per lato la parola "professionisti" allargava il fumetto oltre la pagina (WCAG 1.4.10) */
+@media (max-width: 360px) { [data-view="chi-siamo"] .big-bubble { padding-left: 24px; padding-right: 24px; } }
 
 /* Chi siamo: CTA bianca con il blu del brand */
 [data-view][data-view="chi-siamo"] .pc-cta, [data-view][data-view="chi-siamo"] .pc-cta h2 { color: var(--blu-700); }
