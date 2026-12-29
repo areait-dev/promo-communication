@@ -29,7 +29,7 @@ function Preview({ p, i }: { p: Project; i: number }) {
 }
 
 /**
- * Elenco progetti. Su desktop con mouse: anteprima che segue il cursore (sempre a destra del nome).
+ * Elenco progetti. Su desktop con mouse: anteprima che segue il cursore senza coprire settore e tag; Esc la chiude.
  * Su mobile / touch: miniatura sempre visibile in ogni riga.
  * `portfolio` aggiunge filtri e ordinamento; `service` è l'elenco compatto nelle pagine dei servizi.
  */
@@ -53,64 +53,107 @@ export function ProjectList({ list, mode }: { list: Project[]; mode: "portfolio"
     const imgs = prev.querySelectorAll<HTMLElement>(".pl-img");
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const reduce = prefersReduced();
-    const W = 320, H = 243, GAP = 28;
-    let mx = 0, my = 0, x = 0, y = 0, vx = 0, rot = 0, s = 0.85, ts = 0.85, op = 0, top = 0, active = -1;
-    let nameRight = 0; // bordo destro del nome del progetto in hover: la scheda non lo supera mai a sinistra
+    const W = 320, H = 243, GAP = 20;
+    const BESIDE = 0.6, STACKED = 0.75, SMALLEST = 0.35; // scale della scheda: di fianco al nome, sopra o sotto la riga
+    let mx = 0, my = 0, x = 0, y = 0, vx = 0, rot = 0, s = 0.85, op = 0, top = 0, active = -1;
+    let dismissed = -1; // riga chiusa con Esc: non si riapre finche' il puntatore non ne esce
+    let row: Element | null = null;
     let raf: number | null = null;
-    const target = () => {
-      const maxX = Math.max(8, window.innerWidth - W - 16);
-      return {
-        x: Math.min(maxX, Math.max(mx + GAP, nameRight + GAP)),
-        y: Math.max(8, Math.min(window.innerHeight - H - 8, my - H / 2)),
-      };
+
+    // Fascia orizzontale libera tra le etichette (settore a sinistra, tag di servizio a destra) delle righe
+    // che la scheda, centrata in cy e alta h, andrebbe a toccare.
+    const free = (cy: number, h: number) => {
+      let left = 8, right = window.innerWidth - 16;
+      listEl.querySelectorAll(".pl-sector, .pl-cats span").forEach((el) => {
+        const b = el.getBoundingClientRect();
+        if (!b.width || b.bottom < cy - h / 2 - 8 || b.top > cy + h / 2 + 8) return;
+        if (el.classList.contains("pl-sector")) left = Math.max(left, b.right + GAP);
+        else right = Math.min(right, b.left - GAP);
+      });
+      return { left, right };
     };
-    const measure = (row: Element | null) => {
-      const name = row?.querySelector(".pl-name");
-      if (name) nameRight = name.getBoundingClientRect().right + 14; // + scarto dell'animazione del nome
+
+    // Posizione e scala della scheda. Di fianco al nome se c'e' posto; altrimenti sopra o sotto la riga.
+    // `right` e' il limite che la scheda non supera nemmeno durante il movimento.
+    const target = () => {
+      const listBox = listEl.getBoundingClientRect();
+      const roof = Math.max(8, listBox.top), floor = Math.min(window.innerHeight - 8, listBox.bottom);
+      const rowBox = row!.getBoundingClientRect();
+      const name = row!.querySelector(".pl-name")!.getBoundingClientRect().right + 14; // + scarto dell'animazione del nome
+      let cy = Math.max(roof + H / 2, Math.min(floor - H / 2, my));
+      let f = free(cy, H);
+      let left = Math.max(f.left, name + GAP);
+      let k = Math.min(1, (f.right - left) / W);
+      let tx = mx + GAP;
+      if (k < BESIDE) {
+        const h = H * STACKED;
+        cy = rowBox.bottom + 8 + h <= floor ? rowBox.bottom + 8 + h / 2 : rowBox.top - 8 - h / 2;
+        f = free(cy, h);
+        left = f.left;
+        k = Math.min(STACKED, (f.right - left) / W);
+        tx = mx - (W * k) / 2;
+      }
+      if (k < SMALLEST) k = 0; // nessun posto libero: meglio niente scheda che etichette coperte
+      return { x: Math.max(left, Math.min(tx, f.right - W * k)), y: cy - H / 2, k, right: f.right };
     };
     const loop = () => { if (!raf) raf = requestAnimationFrame(frame); };
-    function show(i: number, row: Element | null) {
+    function show(i: number, el: Element | null) {
       const was = active;
       active = i;
-      measure(row);
+      if (el) row = el;
       listEl!.classList.toggle("has-hover", i >= 0);
       listEl!.querySelectorAll(".pl-row").forEach((r) => r.classList.toggle("is-on", +r.getAttribute("data-i")! === i));
       imgs.forEach((im) => im.classList.toggle("is-on", +im.getAttribute("data-i")! === i));
       if (i >= 0 && fine) {
         top = 1;
-        ts = 1;
-        if (was < 0) { const tg = target(); x = tg.x; y = tg.y; s = 0.85; }
-        else s = 0.96; // cambio progetto: piccolo "pop"
-      } else { top = 0; ts = 0.85; }
+        if (was < 0) { const tg = target(); x = tg.x; y = tg.y; s = 0.85 * tg.k; }
+        else s *= 0.96; // cambio progetto: piccolo "pop"
+      } else top = 0;
       loop();
     }
     function frame() {
       raf = null;
-      const tg = target(), k = reduce ? 1 : 0.22;
-      const nx = x + (tg.x - x) * k;
-      vx = nx - x;
-      x = nx;
+      // a scheda chiusa resta dov'e' e sfuma, rimpicciolendo
+      const tg = top && row ? target() : { x, y, k: Math.min(s, 0.85), right: Infinity };
+      const k = reduce ? 1 : 0.22;
+      const px = x;
+      x += (tg.x - x) * k;
       y += (tg.y - y) * k;
-      s += (ts - s) * (reduce ? 1 : 0.2);
-      op += (top - op) * (reduce ? 1 : 0.25);
+      s += (tg.k - s) * (reduce ? 1 : 0.2);
+      s = Math.min(s, top ? tg.k : 1);
+      x = Math.min(x, tg.right - W * s); // mai sopra i tag, neanche a meta' strada
+      vx = x - px;
+      op += ((tg.k ? top : 0) - op) * (reduce ? 1 : 0.25);
       rot += ((reduce ? 0 : Math.max(-6, Math.min(6, vx * 0.5))) - rot) * 0.2;
       prev!.style.transform = `translate3d(${x}px,${y}px,0) rotate(${rot}deg) scale(${s})`;
       prev!.style.opacity = String(op);
-      if (Math.abs(tg.x - x) > 0.3 || Math.abs(tg.y - y) > 0.3 || Math.abs(ts - s) > 0.003 || Math.abs(top - op) > 0.01 || Math.abs(rot) > 0.05) loop();
+      if (Math.abs(tg.x - x) > 0.3 || Math.abs(tg.y - y) > 0.3 || Math.abs(tg.k - s) > 0.003 || Math.abs((tg.k ? top : 0) - op) > 0.01 || Math.abs(rot) > 0.05) loop();
     }
     const onMove = (e: PointerEvent) => {
       mx = e.clientX;
       my = e.clientY;
       const r = (e.target as Element).closest(".pl-row");
       const i = r ? +r.getAttribute("data-i")! : -1;
+      if (i === dismissed && i >= 0) return;
+      dismissed = -1;
       if (i !== active) show(i, r);
-      else { measure(r); loop(); }
+      else loop();
     };
-    const onLeave = () => show(-1, null);
+    const onLeave = () => {
+      dismissed = -1;
+      show(-1, null);
+    };
+    // Esc chiude l'anteprima senza spostare mouse o focus (WCAG 1.4.13)
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || active < 0) return;
+      dismissed = active;
+      show(-1, null);
+    };
     const onScroll = () => { if (active >= 0) show(-1, null); };
     listEl.addEventListener("pointermove", onMove);
     listEl.addEventListener("pointerleave", onLeave);
     window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("keydown", onKey);
     const rows = Array.from(listEl.querySelectorAll<HTMLElement>(".pl-row"));
     const handlers = rows.map((r) => {
       const f = () => {
@@ -128,6 +171,7 @@ export function ProjectList({ list, mode }: { list: Project[]; mode: "portfolio"
       listEl.removeEventListener("pointermove", onMove);
       listEl.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("keydown", onKey);
       rows.forEach((r, k) => {
         r.removeEventListener("focus", handlers[k]);
         r.removeEventListener("blur", onLeave);
