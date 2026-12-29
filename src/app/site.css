@@ -2050,14 +2050,6 @@ html:not([data-theme="dark"]) .hdr .sw-i { stroke: var(--blu-notte); }
 html:not([data-theme="dark"]) .hdr .sw:hover .sw-k { background: var(--Red); }
 html:not([data-theme="dark"]) .hdr .sw:hover .sw-i { stroke: #fff; }
 
-/* Parola rossa dell'hero cliccabile */
-/* le parole sono sovrapposte e quelle non attive hanno solo opacity 0: senza questo il clic andrebbe a una parola invisibile */
-.pc-boost__word { pointer-events: none; }
-.pc-boost__word.is-on { pointer-events: auto; }
-.pc-boost__link { position: relative; color: inherit; text-decoration: none; }
-/* l'area cliccabile copre tutto il riquadro rosso, non solo le lettere */
-.pc-boost__link::after { content: ""; position: absolute; inset: .06em -.1em -.17em; }
-
 /* ===== Icone social ===== */
 /* Stesso linguaggio dei bottoni: 44px, angolo in basso a sinistra squadrato, bordo e icona in currentColor
    (navy nel contenuto, bianco nel footer). All'hover diventano rossi. */

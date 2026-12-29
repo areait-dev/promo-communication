@@ -9,7 +9,7 @@ import { Star } from "@/components/Star";
 import { Head, JoinCard, Marquee, TeamCard } from "@/components/blocks";
 import { SvcIndex } from "@/components/SvcIndex";
 import { getContent } from "@/lib/content";
-import { svcHref, vars } from "@/lib/ui";
+import { vars } from "@/lib/ui";
 import { PageFx } from "@/components/PageFx";
 import { HOME_DESC, HOME_TITLE, seoMeta } from "@/lib/seo";
 
@@ -28,7 +28,6 @@ export default async function Home() {
           <div className="pc-reveal" style={vars({ "--i": 1 })}>
             <Boost
               words={["Brand", "Reputation", "Idea", "Event", "Campaign", "Business"]}
-              hrefs={[svcHref("brand-identity"), svcHref("brand-reputation"), "/contatti", svcHref("event-management"), svcHref("comunicazione-politica"), "/servizi"]}
               tag="h1"
             />
           </div>
