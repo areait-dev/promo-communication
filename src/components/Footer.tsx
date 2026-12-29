@@ -18,13 +18,13 @@ export async function Footer() {
       </p>
       <div className="pc-footer__cols">
         <div>
-          <h4 className="ft-brand">Promo Communication</h4>
+          <h2 className="ft-brand">Promo Communication</h2>
           Un brand di Promotergroup S.p.A.
           <br />
           P.IVA 13178771005
         </div>
         <div>
-          <h4>Servizi</h4>
+          <h2>Servizi</h2>
           {SERVICES.map((s, i) => (
             <span key={s.id}>
               {i > 0 && <br />}
@@ -33,7 +33,7 @@ export async function Footer() {
           ))}
         </div>
         <div>
-          <h4>Contatti</h4>
+          <h2>Contatti</h2>
           <a href={PHONE.href}>{PHONE.label}</a>
           <br />
           {ADDRESS[0]}
@@ -43,7 +43,7 @@ export async function Footer() {
           <Link href="/contatti">Scrivici</Link>
         </div>
         <div>
-          <h4>Social</h4>
+          <h2>Social</h2>
           <SocialLinks />
         </div>
       </div>
