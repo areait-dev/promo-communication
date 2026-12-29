@@ -9,7 +9,7 @@ import { Star } from "@/components/Star";
 import { Head, JoinCard, Marquee, TeamCard } from "@/components/blocks";
 import { SvcIndex } from "@/components/SvcIndex";
 import { getContent } from "@/lib/content";
-import { svcHref, vars } from "@/lib/ui";
+import { vars } from "@/lib/ui";
 import { PageFx } from "@/components/PageFx";
 import { HOME_DESC, HOME_TITLE, seoMeta } from "@/lib/seo";
 
@@ -28,7 +28,6 @@ export default async function Home() {
           <div className="pc-reveal" style={vars({ "--i": 1 })}>
             <Boost
               words={["Brand", "Reputation", "Idea", "Event", "Campaign", "Business"]}
-              hrefs={[svcHref("brand-identity"), svcHref("brand-reputation"), "/contatti", svcHref("event-management"), svcHref("comunicazione-politica"), "/servizi"]}
               tag="h1"
             />
           </div>
@@ -37,7 +36,7 @@ export default async function Home() {
           </p>
           <div className="ctas pc-reveal" style={vars({ "--i": 3 })}>
             <Link className="pc-btn pc-btn--accent" href="/contatti">
-              Raccontaci la tua idea <span className="pc-btn__arrow">→</span>
+              Raccontaci la tua idea <span className="pc-btn__arrow" aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
@@ -59,7 +58,7 @@ export default async function Home() {
               sappiamo quanta fatica c’è dietro un buon risultato. Nel 2026 abbiamo deciso di metterla in vetrina.
             </p>
             <Link className="pc-btn" href="/chi-siamo">
-              Leggi di più: Chi siamo <span className="pc-btn__arrow">→</span>
+              Leggi di più: Chi siamo <span className="pc-btn__arrow" aria-hidden="true">→</span>
             </Link>
           </div>
         </div>

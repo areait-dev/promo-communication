@@ -48,7 +48,7 @@ export function Cta() {
       <div className="wrap" style={{ paddingLeft: 0, paddingRight: 0 }}>
         <h2 className="pc-reveal">Raccontaci la tua idea, noi mettiamo il boost!</h2>
         <Link className="pc-btn pc-btn--on-brand pc-reveal" style={vars({ "--i": 1 })} href="/contatti">
-          Raccontaci la tua idea <span className="pc-btn__arrow">→</span>
+          Raccontaci la tua idea <span className="pc-btn__arrow" aria-hidden="true">→</span>
         </Link>
       </div>
     </section>
@@ -62,7 +62,7 @@ export function JoinCard() {
         <div className="pc-team__photo">
           <div className="pc-team__ph tm-join__in">
             <span>La prossima vignetta potresti essere tu</span>
-            <small>Posizioni aperte →</small>
+            <small>Posizioni aperte <span aria-hidden="true">→</span></small>
           </div>
         </div>
       </Link>
@@ -111,11 +111,17 @@ export function Pager({
   return (
     <nav className="pager" aria-label={label}>
       <Link href={prevHref}>
-        <small>{prevLabel}</small>
+        <small>
+          <span aria-hidden="true">← </span>
+          {prevLabel}
+        </small>
         <b>{prev}</b>
       </Link>
       <Link href={nextHref}>
-        <small>{nextLabel}</small>
+        <small>
+          {nextLabel}
+          <span aria-hidden="true"> →</span>
+        </small>
         <b>{next}</b>
       </Link>
     </nav>

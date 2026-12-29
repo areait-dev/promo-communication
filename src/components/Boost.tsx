@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { vars } from "@/lib/ui";
 
@@ -15,20 +14,18 @@ const LAST_WORD_AT = 3700;
 
 /**
  * Titolo "Boost your <parola>": all'ingresso nello schermo le parole scorrono UNA volta e si fermano sull'ultima.
- * `hrefs` (stessa lunghezza di `words`) rende la parola cliccabile: solo quella attiva riceve clic e focus.
- * Mentre il mouse o il focus sono sulla parola la sequenza aspetta, cosi' il clic va dove si vede.
+ * Le parole non sono link: chi usa la tastiera o uno screen reader trova un titolo solo, con la frase completa
+ * (aria-label), e le parole animate sono nascoste.
  * Con prefers-reduced-motion la sequenza parte lo stesso (finita, <= 4,5 s, mai in loop) ma senza scorrimento né animazione:
  * le parole si danno il cambio sul posto, con l'evidenziatore fermo (vedi site.css). Ferma subito era la scelta di prima: su un telefono
  * con "Riduci movimento" il titolo restava bloccato su una parola sola.
  */
 export function Boost({
   words,
-  hrefs,
   tag = "h1",
   size,
 }: {
   words: string[];
-  hrefs?: string[];
   tag?: "h1" | "h2";
   size?: string;
 }) {
@@ -36,7 +33,6 @@ export function Boost({
   const [off, setOff] = useState(-1);
   const root = useRef<HTMLHeadingElement>(null);
   const cur = useRef(0);
-  const held = useRef(false); // mouse o tastiera sulla parola
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const last = words.length - 1;
   const STEP = Math.min(MAX_STEP, Math.floor(LAST_WORD_AT / Math.max(1, last)));
@@ -58,10 +54,6 @@ export function Boost({
       clear();
       show(0, false);
       const next = () => {
-        if (held.current) {
-          timers.current.push(setTimeout(next, STEP)); // l'utente ha il puntatore/focus sopra: aspetta
-          return;
-        }
         show(cur.current + 1, true);
         if (cur.current < last) timers.current.push(setTimeout(next, STEP));
       };
@@ -98,29 +90,10 @@ export function Boost({
       <span className="pc-boost__fixed" aria-hidden="true">
         Boost your<span className="sr-only"> </span>
       </span>
-      <span
-        className="pc-boost__slot"
-        // senza link la parte che cambia e' interamente nascosta agli screen reader (c'e' la frase completa sopra);
-        // con i link restano esposte solo le parole raggiungibili da tastiera, per non avere elementi focalizzabili dentro aria-hidden
-        aria-hidden={hrefs ? undefined : true}
-        onMouseEnter={() => (held.current = true)}
-        onMouseLeave={() => (held.current = false)}
-        onFocus={() => (held.current = true)}
-        onBlur={() => (held.current = false)}
-      >
+      <span className="pc-boost__slot" aria-hidden="true">
         {words.map((w, i) => (
-          <span
-            key={w}
-            className={"pc-boost__word" + (i === on ? " is-on" : "") + (i === off ? " is-off" : "")}
-            aria-hidden={hrefs && i === on ? undefined : true}
-          >
-            {hrefs?.[i] ? (
-              <Link className="pc-boost__link" href={hrefs[i]} tabIndex={i === on ? 0 : -1}>
-                {w}
-              </Link>
-            ) : (
-              w
-            )}
+          <span key={w} className={"pc-boost__word" + (i === on ? " is-on" : "") + (i === off ? " is-off" : "")}>
+            {w}
             {i < last && <span className="sr-only">, </span>}
           </span>
         ))}

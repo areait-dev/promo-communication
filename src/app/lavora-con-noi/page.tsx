@@ -46,7 +46,7 @@ export default async function LavoraConNoi() {
                     <p className="cr-role__desc">{r.desc}</p>
                   </div>
                   <a className="pc-btn pc-btn--ghost" href="#candidati">
-                    Candidati <span className="pc-btn__arrow">→</span>
+                    Candidati <span className="pc-btn__arrow" aria-hidden="true">→</span>
                   </a>
                 </li>
               ))}

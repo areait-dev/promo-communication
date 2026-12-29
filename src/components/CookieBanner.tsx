@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { PRIVACY_URL } from "@/data/contact";
 import { CONSENT_CHANGE_EVENT, CONSENT_KEY, readConsent } from "@/lib/consent";
 
@@ -17,8 +17,10 @@ const OPEN_EVENT = "pc-consent-open";
 type Choice = "granted" | "denied";
 
 let reopen = false;
+let opener: HTMLElement | null = null; // il "Gestisci cookie" che ha riaperto il banner: dopo la scelta riprende il focus
 const subscribe = (cb: () => void) => {
   const open = () => {
+    opener = document.activeElement as HTMLElement | null;
     reopen = true;
     cb();
   };
@@ -36,6 +38,17 @@ const snapshot = () => (readConsent() === null || reopen ? 1 : 0);
 
 export function CookieBanner() {
   const show = useSyncExternalStore(subscribe, snapshot, () => 0);
+  const box = useRef<HTMLElement>(null);
+
+  // Riaperto dal footer: il banner sta in cima al DOM, quindi ci si porta il focus (alla prima visita invece non lo ruba).
+  useEffect(() => {
+    if (!show) return;
+    const focus = () => box.current?.focus({ preventScroll: true });
+    if (reopen) focus();
+    window.addEventListener(OPEN_EVENT, focus); // gia' aperto: il secondo clic ci torna sopra
+    return () => window.removeEventListener(OPEN_EVENT, focus);
+  }, [show]);
+
   if (!show) return null;
 
   const choose = (v: Choice) => {
@@ -44,10 +57,12 @@ export function CookieBanner() {
     } catch {}
     reopen = false;
     window.dispatchEvent(new Event(CONSENT_CHANGE_EVENT));
+    opener?.focus({ preventScroll: true });
+    opener = null;
   };
 
   return (
-    <section className="cc" role="region" aria-labelledby="cc-t">
+    <section ref={box} className="cc" role="region" aria-labelledby="cc-t" tabIndex={-1}>
       <h2 id="cc-t" className="cc__t">
         Cookie, ma solo se vuoi
       </h2>

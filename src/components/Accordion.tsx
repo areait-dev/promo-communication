@@ -222,7 +222,7 @@ export function Accordion({ services: SERVICES, acc: ACC }: { services: Service[
                   </div>
                 </div>
                 <ViewTransition name={`svc-title-${s.id}`} share="pc-morph" default="none">
-                  <h3 className="acc-name">{s.name}</h3>
+                  <h2 className="acc-name">{s.name}</h2>
                 </ViewTransition>
                 <div className="acc-bottom">
                   {ILL[s.id] ? (

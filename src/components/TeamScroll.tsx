@@ -86,7 +86,7 @@ export function TeamScroll({ team: TEAM, linkedin }: { team: Member[]; linkedin?
             </p>
             <p style={{ marginTop: 28 }}>
               <Link className="pc-btn pc-btn--accent" href="/lavora-con-noi">
-                Candidati <span className="pc-btn__arrow">→</span>
+                Candidati <span className="pc-btn__arrow" aria-hidden="true">→</span>
               </Link>
             </p>
             <div className="ssr-ph ssr-ph--m ssr-ph--join" aria-hidden="true">

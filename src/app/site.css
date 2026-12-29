@@ -257,7 +257,7 @@
 .pc-footer__big { font: 700 104px/.92 var(--font-display); letter-spacing: -0.03em; margin: 0 0 var(--space-12); }
 .pc-footer__big em { font-style: normal; color: var(--rosso-notte); }
 .pc-footer__cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: var(--space-6); padding-top: var(--space-8); border-top: 1px solid var(--blu-600); font: 400 15px/1.7 var(--font-body); }
-.pc-footer__cols h4 { font: 600 13px/1.2 var(--font-display); letter-spacing: .12em; text-transform: uppercase; color: var(--blu-300); margin: 0 0 var(--space-3); }
+.pc-footer__cols h2 { font: 600 13px/1.2 var(--font-display); letter-spacing: .12em; text-transform: uppercase; color: var(--blu-300); margin: 0 0 var(--space-3); }
 .pc-footer__legal { margin-top: var(--space-12); font: 400 13px/1.5 var(--font-body); color: var(--blu-300); display: flex; justify-content: space-between; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1303,7 +1303,7 @@ main { min-height: 60vh; position: relative; }
 [data-theme="dark"] [data-view="servizi"] .hero .pc-boost__fixed { color: #fff; }
 
 /* Titoli in blu Promo Communication (prima blu notte) */
-html:not([data-theme="dark"]) #main .pc-boost, html:not([data-theme="dark"]) #main .pc-boost__fixed, html:not([data-theme="dark"]) #main h2:not(.pc-cta *), html:not([data-theme="dark"]) #main .pc-team__name,
+html:not([data-theme="dark"]) #main .pc-boost, html:not([data-theme="dark"]) #main .pc-boost__fixed, html:not([data-theme="dark"]) #main h2:not(.pc-cta *, .acc-name), html:not([data-theme="dark"]) #main .pc-team__name,
 html:not([data-theme="dark"]) #main .about-hero h1, html:not([data-theme="dark"]) #main .page-h1, html:not([data-theme="dark"]) #main .wh-title, html:not([data-theme="dark"]) #main .pc-bubble--light .q,
 html:not([data-theme="dark"]) #main .acc-red .acc-name, html:not([data-theme="dark"]) #main .acc-rosa .acc-name, html:not([data-theme="dark"]) #main .acc-notte .acc-name, html:not([data-theme="dark"]) #main .acc-azz .acc-name, html:not([data-theme="dark"]) #main .acc-pietra .acc-name { color: var(--blu-700); }
 
@@ -1601,10 +1601,10 @@ html[data-theme="dark"] .sec.alt { background: var(--surface); }
 /* "Cosa mettiamo in boost": riga che si riempie di blu all'hover, "boost your" sempre rosso e senza animazione */
 .pc-index a .pc-index__k, .pc-index a:hover .pc-index__k, .pc-index a:focus-visible .pc-index__k { color: var(--Red) !important; }
 
-.pc-footer__cols h4.ft-brand { color: #fff; }
+.pc-footer__cols h2.ft-brand { color: #fff; }
 
 /* footer: titoli delle colonne, riga legale e filetto in bianco */
-.pc-footer__cols h4 { color: #fff; }
+.pc-footer__cols h2 { color: #fff; }
 .pc-footer__legal, .pc-footer__legal a { color: #fff; }
 .pc-footer__cols { border-top-color: #fff; }
 
@@ -2049,14 +2049,6 @@ html:not([data-theme="dark"]) .hdr .sw-k { background: #fff; }
 html:not([data-theme="dark"]) .hdr .sw-i { stroke: var(--blu-notte); }
 html:not([data-theme="dark"]) .hdr .sw:hover .sw-k { background: var(--Red); }
 html:not([data-theme="dark"]) .hdr .sw:hover .sw-i { stroke: #fff; }
-
-/* Parola rossa dell'hero cliccabile */
-/* le parole sono sovrapposte e quelle non attive hanno solo opacity 0: senza questo il clic andrebbe a una parola invisibile */
-.pc-boost__word { pointer-events: none; }
-.pc-boost__word.is-on { pointer-events: auto; }
-.pc-boost__link { position: relative; color: inherit; text-decoration: none; }
-/* l'area cliccabile copre tutto il riquadro rosso, non solo le lettere */
-.pc-boost__link::after { content: ""; position: absolute; inset: .06em -.1em -.17em; }
 
 /* ===== Icone social ===== */
 /* Stesso linguaggio dei bottoni: 44px, angolo in basso a sinistra squadrato, bordo e icona in currentColor
@@ -2646,7 +2638,7 @@ html:not([data-theme="dark"]) .bi-book .bi-lo p, html:not([data-theme="dark"]) .
   .pc-footer__cols > :first-child { grid-column: 1 / -1; }
   .pc-footer__cols a { display: inline-block; padding: 11px 0; min-height: 44px; box-sizing: border-box; }
   .pc-footer__cols .socials a { display: grid; place-items: center; padding: 0; width: 48px; height: 48px; }
-  .pc-footer__cols h4 { margin-bottom: var(--space-2); }
+  .pc-footer__cols h2 { margin-bottom: var(--space-2); }
   .pc-footer__legal { margin-top: var(--space-8); }
   .pc-footer__legal a, .pc-footer__legal span { display: inline-block; padding: 8px 0; }
 }

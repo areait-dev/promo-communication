@@ -78,11 +78,11 @@ export function Slider({ projects }: { projects: Project[] }) {
       <div className="slider-ctl">
         <span></span>
         <div className="sarrows">
-          <button className="sbtn" type="button" aria-label="Progetto precedente" onClick={() => step(-1)}>←</button>
-          <button className="sbtn" type="button" aria-label="Progetto successivo" onClick={() => step(1)}>→</button>
+          <button className="sbtn" type="button" aria-label="Progetto precedente" onClick={() => step(-1)}><span aria-hidden="true">←</span></button>
+          <button className="sbtn" type="button" aria-label="Progetto successivo" onClick={() => step(1)}><span aria-hidden="true">→</span></button>
         </div>
         <Link className="pc-btn pc-btn--ghost" href="/portfolio">
-          Vai al portfolio <span className="pc-btn__arrow">→</span>
+          Vai al portfolio <span className="pc-btn__arrow" aria-hidden="true">→</span>
         </Link>
       </div>
     </div>

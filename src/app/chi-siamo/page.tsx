@@ -55,7 +55,7 @@ export default function ChiSiamo() {
               arrivi intero (e integro) al destinatario. Senza fronzoli, senza giri di parole. Autentici, come piace a noi.
             </p>
             <Link className="pc-btn pc-btn--ghost" href="/team">
-              Conosci il team <span className="pc-btn__arrow">→</span>
+              Conosci il team <span className="pc-btn__arrow" aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
