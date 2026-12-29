@@ -2171,6 +2171,12 @@ a.ct-v:hover { text-decoration: underline; text-underline-offset: .2em; }
 .ct-map .ct-maplink { position: absolute; z-index: 2; top: 16px; right: 16px; margin: 0; padding: 10px 16px; border: 1px solid rgba(255, 255, 255, .55); border-radius: 999px; background: rgba(0, 10, 51, .62); -webkit-backdrop-filter: blur(14px) saturate(170%); backdrop-filter: blur(14px) saturate(170%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 10px 22px -10px rgba(0, 0, 0, .6); color: #fff; font: 500 14px/1.2 var(--font-body); text-decoration: none; white-space: nowrap; transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
 .ct-map .ct-maplink:hover, .ct-map .ct-maplink:focus-visible { background: var(--Red); border-color: var(--Red); }
 @media (max-width: 960px) { .ct-map .ct-maplink { top: 12px; right: 12px; padding: 9px 14px; } }
+/* Mappa non ancora caricata: indirizzo e pulsante al posto dell'iframe, sotto la pillola "Apri in Google Maps" */
+.ct-map-item:has(.ct-map--ask) { min-height: 250px; }
+.ct-map.ct-map--ask { display: flex; height: auto; min-height: 250px; }
+.ct-map__ask { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 68px 16px 18px; text-align: center; color: #fff; }
+.ct-map__ask address { font: 500 16px/1.4 var(--font-body); font-style: normal; }
+.ct-map__ask small { font: 400 13px/1.4 var(--font-body); }
 
 /* ===== Lavora con noi ===== */
 /* Campo CV: un'etichetta che contiene il vero input file (accessibile da tastiera) */

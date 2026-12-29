@@ -15,6 +15,8 @@ const KEY = "pc-consent";
 const MONTHS6 = 1000 * 60 * 60 * 24 * 182;
 const OPEN_EVENT = "pc-consent-open";
 const CHANGE_EVENT = "pc-consent-change";
+/** Lanciato a ogni scelta fatta nel banner. */
+export const CONSENT_CHANGE_EVENT = CHANGE_EVENT;
 
 type Choice = "granted" | "denied";
 
@@ -55,6 +57,17 @@ const subscribe = (cb: () => void) => {
     window.removeEventListener("storage", cb);
   };
 };
+const subscribeChoice = (cb: () => void) => {
+  window.addEventListener(CHANGE_EVENT, cb);
+  window.addEventListener("storage", cb);
+  return () => {
+    window.removeEventListener(CHANGE_EVENT, cb);
+    window.removeEventListener("storage", cb);
+  };
+};
+/** Scelta valida sui cookie, o null se non c'è (sul server e prima dell'idratazione è sempre null). */
+export const useConsent = () => useSyncExternalStore(subscribeChoice, read, () => null);
+
 // 0 = non mostrare, 1 = mostra. Sul server non si mostra nulla: il banner compare dopo l'idratazione.
 const snapshot = () => (read() === null || reopen ? 1 : 0);
 

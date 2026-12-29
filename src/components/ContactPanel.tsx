@@ -1,4 +1,5 @@
 import { Fragment, type ReactNode } from "react";
+import { ContactMap } from "./ContactMap";
 import { SocialLinks } from "./SocialLinks";
 import { getContent, mapsLink } from "@/lib/content";
 
@@ -87,18 +88,7 @@ export async function ContactPanel() {
           )}
         </Item>
         <li className="ct-map-item">
-          <div className="ct-map">
-            <iframe
-              title={`Mappa: ${ADDRESS[0]}, ${ADDRESS[1]}`}
-              src={MAPS_EMBED}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            ></iframe>
-            <a className="ct-maplink" href={MAPS_LINK} target="_blank" rel="noopener noreferrer">
-              Apri in Google Maps <span aria-hidden="true">→</span>
-            </a>
-          </div>
+          <ContactMap address={ADDRESS} src={MAPS_EMBED} link={MAPS_LINK} />
         </li>
         <Item icon="share" label="Social">
           <SocialLinks />
