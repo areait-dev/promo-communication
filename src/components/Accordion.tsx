@@ -9,6 +9,7 @@ export function Accordion({ services: SERVICES, acc: ACC }: { services: Service[
   const root = useRef<HTMLDivElement>(null);
   const panels = useRef<(HTMLDivElement | null)[]>([]);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const tablist = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(0);
   const [opening, setOpening] = useState(-1);
   const openRef = useRef(0);
@@ -20,12 +21,16 @@ export function Accordion({ services: SERVICES, acc: ACC }: { services: Service[
     const layout = () => {
       const ps = panels.current.filter(Boolean) as HTMLDivElement[];
       const k = openRef.current;
-      if (!window.matchMedia("(min-width: 961px)").matches) {
+      const desktop = window.matchMedia("(min-width: 961px)").matches;
+      tablist.current?.setAttribute("aria-orientation", desktop ? "horizontal" : "vertical");
+      if (!desktop) {
         ps.forEach((x, i) => {
           x.style.left = "";
           x.style.width = "";
           x.style.height = i === k ? (x.querySelector(".acc-b") as HTMLElement).scrollHeight + "px" : "";
         });
+        // sotto i 961px le linguette seguono le schede tramite la griglia: nessuna coordinata da copiare
+        tabs.current.forEach((t) => { if (t) { t.style.left = ""; t.style.width = ""; } });
         return;
       }
       const n = ps.length - 1, w = 33.3333 / n;
@@ -34,6 +39,9 @@ export function Accordion({ services: SERVICES, acc: ACC }: { services: Service[
         if (i < k) { x.style.left = i * w + "%"; x.style.width = w + "%"; }
         else if (i === k) { x.style.left = k * w + "%"; x.style.width = "66.6667%"; }
         else { x.style.left = k * w + 66.6667 + (i - k - 1) * w + "%"; x.style.width = w + "%"; }
+        // la linguetta sta fuori dalla scheda (tablist separato): stesse coordinate
+        const t = tabs.current[i];
+        if (t) { t.style.left = x.style.left; t.style.width = x.style.width; }
       });
     };
     layout();
@@ -158,16 +166,42 @@ export function Accordion({ services: SERVICES, acc: ACC }: { services: Service[
     let next: number | null = null;
     if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (i + 1) % n;
     if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (i - 1 + n) % n;
+    if (e.key === "Home") next = 0;
+    if (e.key === "End") next = n - 1;
     if (next !== null) {
       e.preventDefault();
       select(next);
-      tabs.current[next]?.focus();
+      tabs.current[next]?.focus({ preventScroll: true });
     }
   }
 
   return (
     <section className="acc-sec acc-sec--pin" ref={sec} style={{ "--n": SERVICES.length } as CSSProperties}>
-      <div className="acc pc-reveal" style={vars({ "--i": 2 })} role="tablist" aria-label="Servizi" ref={root}>
+      <div className="acc pc-reveal" style={vars({ "--i": 2 })} ref={root}>
+        <div className="acc-tabs" role="tablist" aria-label="Servizi" ref={tablist}>
+          {SERVICES.map((s, i) => {
+            const c = ACC[s.id];
+            return (
+              <button
+                key={s.id}
+                ref={(el) => { tabs.current[i] = el; }}
+                className={`acc-tab ${c[0]}${i === opening ? " is-opening" : ""}`}
+                style={{ gridRow: i + 1 }}
+                type="button"
+                role="tab"
+                aria-selected={i === open}
+                aria-controls={`accb-${i}`}
+                id={`acct-${i}`}
+                tabIndex={i === open ? 0 : -1}
+                onClick={() => select(i)}
+                onKeyDown={(e) => onKey(e, i)}
+              >
+                <span className="acc-ini">{c[1]}</span>
+                <span className="acc-v">{s.name}</span>
+              </button>
+            );
+          })}
+        </div>
         {SERVICES.map((s, i) => {
           const c = ACC[s.id];
           const big = s.boost + " & " + s.name + " & ";
@@ -175,23 +209,10 @@ export function Accordion({ services: SERVICES, acc: ACC }: { services: Service[
             <div
               key={s.id}
               ref={(el) => { panels.current[i] = el; }}
-              className={`acc-p ${c[0]}${i === open ? " is-open" : ""}${i === opening ? " is-opening" : ""}`}
+              className={`acc-p ${c[0]}${i === open ? " is-open" : ""}`}
+              style={{ gridRow: i + 1 }}
               data-i={i}
             >
-              <button
-                ref={(el) => { tabs.current[i] = el; }}
-                className="acc-tab"
-                type="button"
-                role="tab"
-                aria-selected={i === open}
-                aria-controls={`accb-${i}`}
-                id={`acct-${i}`}
-                onClick={() => select(i)}
-                onKeyDown={(e) => onKey(e, i)}
-              >
-                <span className="acc-ini">{c[1]}</span>
-                <span className="acc-v">{s.name}</span>
-              </button>
               <div className="acc-b" id={`accb-${i}`} role="tabpanel" aria-labelledby={`acct-${i}`}>
                 <span className="acc-ini acc-ini--b">{c[1]}</span>
                 <div className="acc-mq" aria-hidden="true">

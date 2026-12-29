@@ -37,6 +37,33 @@ export function Header() {
     return () => document.removeEventListener("keydown", onKey);
   }, []);
 
+  // Menu aperto: la pagina dietro diventa inert (niente focus, clic o lettura da screen reader) e Tab gira solo nel menu.
+  // La pulizia toglie inert prima dell'effetto qui sotto, che cosi' puo' ridare il focus all'hamburger.
+  useEffect(() => {
+    const dialog = mm.current;
+    if (!menu || !dialog) return;
+    const behind = Array.from(document.body.children).filter((el) => el !== dialog && !el.hasAttribute("inert"));
+    behind.forEach((el) => el.setAttribute("inert", ""));
+    const onTab = (e: KeyboardEvent) => {
+      if (e.key !== "Tab") return;
+      const items = Array.from(dialog.querySelectorAll<HTMLElement>("a[href], button:not([disabled])")).filter((el) => el.getClientRects().length);
+      const first = items[0], last = items[items.length - 1];
+      const inside = dialog.contains(document.activeElement);
+      if (e.shiftKey && (!inside || document.activeElement === first)) {
+        e.preventDefault();
+        last?.focus();
+      } else if (!e.shiftKey && (!inside || document.activeElement === last)) {
+        e.preventDefault();
+        first?.focus();
+      }
+    };
+    document.addEventListener("keydown", onTab);
+    return () => {
+      document.removeEventListener("keydown", onTab);
+      behind.forEach((el) => el.removeAttribute("inert"));
+    };
+  }, [menu]);
+
   // Menu aperto: blocca lo scroll della pagina, porta il focus sul pulsante Chiudi e lo restituisce all'hamburger alla chiusura
   const closeBtn = useRef<HTMLButtonElement>(null);
   const wasOpen = useRef(false);

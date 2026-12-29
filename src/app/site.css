@@ -1,6 +1,6 @@
 
 /* ===== tokens (da tokens.json del design system) ===== */
-:root,[data-theme="light"]{--Blu:#001a70;--Red:#f40808;--Grey:#d6d6d6;--White:#ffffff;--blu-700:var(--Blu);--blu-600:#33488D;--blu-500:#6676A9;--blu-300:#99A3C6;--blu-100:#CCD1E2;--blu-notte:#000A33;--rosso-500:var(--Red);--rosso-400:#F63939;--rosso-300:#F86B6B;--rosso-200:#FB9C9C;--rosso-100:#FDCECE;--grigio:var(--Grey);--grigio-chiaro:#E6E6E6;--bianco:var(--White);/* alias dei colori eliminati, mappati sulla palette */--blu-elettrico:var(--Blu);--blu-elettrico-chiaro:var(--blu-100);--rosso-azione:var(--Red);--rosso-notte:var(--Red);--pietra:var(--grigio-chiaro);--surface:var(--bianco);--surface-alt:var(--grigio-chiaro);--surface-brand:var(--blu-700);--surface-accent:var(--rosso-500);--ink:var(--blu-notte);--ink-muted:var(--blu-600);--ink-on-brand:var(--bianco);--ink-accent:var(--Red);--line:var(--grigio);--link:var(--blu-700);--focus:var(--blu-700);}
+:root,[data-theme="light"]{--Blu:#001a70;--Red:#f40808;--Grey:#d6d6d6;--White:#ffffff;--blu-700:var(--Blu);--blu-600:#33488D;--blu-500:#6676A9;--blu-300:#99A3C6;--blu-100:#CCD1E2;--blu-notte:#000A33;--rosso-600:#cc0606;--rosso-500:var(--Red);--rosso-400:#F63939;--rosso-300:#F86B6B;--rosso-200:#FB9C9C;--rosso-100:#FDCECE;--grigio:var(--Grey);--grigio-chiaro:#E6E6E6;--bianco:var(--White);/* alias dei colori eliminati, mappati sulla palette */--blu-elettrico:var(--Blu);--blu-elettrico-chiaro:var(--blu-100);--rosso-azione:var(--Red);--rosso-notte:var(--Red);--pietra:var(--grigio-chiaro);--surface:var(--bianco);--surface-alt:var(--grigio-chiaro);--surface-brand:var(--blu-700);--surface-accent:var(--rosso-500);--ink:var(--blu-notte);--ink-muted:var(--blu-600);--ink-on-brand:var(--bianco);--ink-accent:var(--rosso-600);/* testi piccoli: 5,8:1 su bianco, 4,7:1 sul grigio chiaro */--line:var(--grigio);--link:var(--blu-700);--focus:var(--blu-700);}
 [data-theme="dark"]{--blu-notte:#00051A;--surface:var(--blu-notte);--surface-alt:var(--blu-700);--surface-brand:var(--blu-700);--ink:var(--bianco);--ink-muted:#ffffff;--ink-accent:var(--Red);--line:#ffffff;--grid-line:var(--blu-600);--link:var(--blu-100);--focus:var(--blu-100);}
 :root{--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;--space-16:64px;--space-24:96px;--space-32:128px;--radius-xs:4px;--radius-bubble-sm:14px;--radius-bubble:24px;--radius-bubble-lg:56px;--radius-pill:999px;--dur-fast:160ms;--dur-base:500ms;--dur-slow:800ms;--dur-word:2400ms;--dur-star:3s;--dur-marquee:32s;--ease-out:cubic-bezier(0.16, 1, 0.3, 1);--ease-pop:cubic-bezier(.22, 1, .36, 1);--ease-in-out:cubic-bezier(0.65, 0, 0.35, 1);--font-display:"Funnel Display Variable Font wght[1]", "Funnel Display Bold[1]", "Funnel Display", "Outfit", system-ui, sans-serif;--font-body:"Outfit", system-ui, sans-serif;--font-logo:"Heading Narrow", "Funnel Display", sans-serif;}
 
@@ -718,8 +718,11 @@ main { min-height: 60vh; position: relative; }
 .acc-azz { background: var(--blu-100); } .acc-corallo { background: var(--rosso-300); }
 /* linguetta chiusa */
 .acc-tab { position: absolute; inset: 0; width: 58px; padding: 18px 0; border: 0; background: transparent; color: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: space-between; transition: opacity var(--dur-fast) linear; z-index: 2; }
-.acc-tab:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
-.acc-p.is-open .acc-tab { opacity: 0; pointer-events: none; }
+.acc-tab:focus-visible { outline: 3px solid currentColor; outline-offset: -3px; }
+.acc-tab[aria-selected="true"] { opacity: 0; pointer-events: none; }
+/* la linguetta aperta e' l'unica raggiungibile con Tab: col focus resta il contorno, senza il testo sopra al pannello */
+.acc-tab[aria-selected="true"]:focus-visible { opacity: 1; }
+.acc-tab[aria-selected="true"]:focus-visible > span { visibility: hidden; }
 .acc-v { writing-mode: vertical-rl; transform: rotate(180deg); font: 700 24px/1 var(--font-display); letter-spacing: -.01em; white-space: nowrap; transition: transform var(--dur-base) var(--ease-out); }
 .acc-tab:hover .acc-v { transform: rotate(180deg) translateY(6px); }
 .acc-ini { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--blu-notte); color: #fff; font: 700 14px/1 var(--font-display); letter-spacing: -.02em; transition: transform var(--dur-base) var(--ease-pop); }
@@ -768,7 +771,7 @@ main { min-height: 60vh; position: relative; }
 
 /* colori del riferimento + sottotoni (il sottotono colora il riquadro immagine) */
 .acc { --ink-ref: #150C0F; }
-.acc .acc-p { color: var(--ink-ref); }
+.acc .acc-p, .acc .acc-tab { color: var(--ink-ref); }
 .acc .acc-blu   { background: #FF2803; --under: #DE3518; }
 .acc .acc-el    { background: #F9B71B; --under: #DE9F12; }
 .acc .acc-rosa  { background: #1795F0; --under: #1280D0; }
@@ -859,12 +862,19 @@ main { min-height: 60vh; position: relative; }
 .acc .acc-corallo { background: var(--blu-700); --under: var(--blu-600); color: #fff; }
 .acc .acc-corallo .acc-list li { border-color: rgba(255,255,255,.7); }
 .acc .acc-corallo .acc-more .hl::after { background: var(--Red); }
+/* Digital & Web aperta: sotto il testo a 16px un rosso piu' scuro (bianco 5,8:1); la linguetta chiusa resta rosso del marchio */
+.acc .acc-el .acc-b { background: var(--rosso-600); }
+/* le linguette stanno nel tablist, fuori dalle schede: dalla classe colore prendono solo il testo */
+.acc .acc-tab { background: transparent; }
 
 /* 3 colonne: il pannello aperto occupa le prime due, le linguette chiuse si dividono la terza */
 @media (min-width: 961px) {
   .acc .acc-p { flex: 1 1 0; }
   .acc .acc-p.is-open { flex: 0 0 66.6667%; order: -1; }
   .acc-tab { width: 100%; }
+  .acc-tabs { position: absolute; inset: 0; pointer-events: none; }
+  .acc .acc-tab { pointer-events: auto; transition: left 1.2s var(--ease-out), width 1.2s var(--ease-out), opacity var(--dur-fast) linear; }
+  .acc .acc-tab[aria-selected="true"] { pointer-events: none; }
   .acc-b { min-width: calc((100vw) * .6667); }
   .acc-bottom { grid-template-columns: 1fr 1fr; gap: 28px; }
   .acc-img { aspect-ratio: auto; height: 100%; min-height: 380px; }
@@ -875,7 +885,15 @@ main { min-height: 60vh; position: relative; }
   .acc { position: relative; display: block; }
   .acc .acc-p, .acc .acc-p.is-open { position: absolute; top: 0; bottom: 0; flex: none; order: 0; transition: left 1.2s var(--ease-out), width 1.2s var(--ease-out); }
 }
-@media (min-width: 961px) and (prefers-reduced-motion: reduce) { .acc .acc-p, .acc .acc-p.is-open { transition: none; } }
+@media (min-width: 961px) and (prefers-reduced-motion: reduce) { .acc .acc-p, .acc .acc-p.is-open, .acc .acc-tab { transition: none; } }
+/* mobile: schede e linguette condividono le righe di una griglia, cosi' ogni linguetta segue la sua scheda */
+@media (max-width: 960px) {
+  .acc { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(var(--n), auto); }
+  .acc-p { grid-column: 1; }
+  .acc-tabs { grid-column: 1; grid-row: 1 / -1; display: grid; grid-template-rows: subgrid; pointer-events: none; }
+  .acc .acc-tab { grid-column: 1; position: relative; align-self: start; pointer-events: auto; }
+  .acc .acc-tab[aria-selected="true"] { pointer-events: none; }
+}
 
 /* ===== Portfolio a ruota: card a forma di fumetto disposte su un arco ===== */
 .wh-sec { background: var(--surface-alt); padding: var(--space-24) 0 var(--space-12); overflow: hidden; }
@@ -978,6 +996,8 @@ main { min-height: 60vh; position: relative; }
   [data-view="chi-siamo"] .big-bubble .bulb-box { flex: 0 0 auto; height: 200px; padding: 0; }
   [data-view="chi-siamo"] .big-bubble .bulb-box svg { height: 200px; width: auto; }
 }
+/* schermi stretti: con 48px di padding per lato la parola "professionisti" allargava il fumetto oltre la pagina (WCAG 1.4.10) */
+@media (max-width: 360px) { [data-view="chi-siamo"] .big-bubble { padding-left: 24px; padding-right: 24px; } }
 
 /* Chi siamo: CTA bianca con il blu del brand */
 [data-view][data-view="chi-siamo"] .pc-cta, [data-view][data-view="chi-siamo"] .pc-cta h2 { color: var(--blu-700); }
@@ -1298,7 +1318,8 @@ html:not([data-theme="dark"]) #main .acc-red .acc-name, html:not([data-theme="da
 .pl-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 0; text-decoration: none; color: var(--blu-700); }
 .pl-name { font: 700 clamp(34px, 4.6vw, 68px)/1 var(--font-display); letter-spacing: -.03em; transition: transform .45s var(--ease-out), color .3s, opacity .3s; }
 .pl-tag { font: 500 17px/1.3 var(--font-body); color: var(--ink-muted); text-align: right; transition: color .3s, opacity .3s; }
-.pl.has-hover .pl-row .pl-name, .pl.has-hover .pl-row .pl-tag { opacity: .32; }
+/* le altre righe si attenuano restando sopra 4,5:1 (nome al 70%: 6:1 su bianco) */
+.pl.has-hover .pl-row .pl-name, .pl.has-hover .pl-row .pl-tag { opacity: .7; }
 .pl.has-hover .pl-row.is-on .pl-name, .pl.has-hover .pl-row.is-on .pl-tag { opacity: 1; }
 .pl-row.is-on .pl-name { transform: translateX(14px); }
 .pl-row.is-on .pl-tag { color: var(--blu-700); }
@@ -1825,10 +1846,10 @@ html .mmenu .bigstar path, html[data-theme] .mmenu .bigstar path { fill: none !i
   .acc-b { position: absolute !important; top: 0; left: 0; right: 0; bottom: auto !important; }
   .acc-tab { height: 64px; bottom: auto; }
   .acc-tab .acc-v, .acc-tab .acc-ini { transition: transform .35s var(--ease-out); }
-  .acc-p.is-opening .acc-tab { opacity: 1 !important; }
-  .acc-p.is-opening .acc-ini { transform: scale(1.12); }
-  .acc-p.is-opening .acc-v { transform: translateX(6px); }
-  .acc-p.is-open:not(.is-opening) .acc-tab { transition: opacity .3s linear; }
+  .acc-tab.is-opening { opacity: 1 !important; }
+  .acc-tab.is-opening .acc-ini { transform: scale(1.12); }
+  .acc-tab.is-opening .acc-v { transform: translateX(6px); }
+  .acc .acc-tab[aria-selected="true"]:not(.is-opening) { transition: opacity .3s linear; }
   .acc-p.is-open .acc-b { transition: opacity .6s linear .75s, visibility 0s !important; }
 }
 
@@ -1855,8 +1876,7 @@ html .mmenu .bigstar path, html[data-theme] .mmenu .bigstar path { fill: none !i
 .pl-info { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; min-width: 0; }
 /* Settore: l'informazione che distingue i progetti, più evidente dei tag di servizio */
 .pl-sector { font: 600 13px/1 var(--font-display); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-accent); transition: opacity .3s; }
-.pl.has-hover .pl-row .pl-sector { opacity: .32; }
-.pl.has-hover .pl-row.is-on .pl-sector { opacity: 1; }
+/* il settore non si attenua: il rosso piccolo non ha margine sopra 4,5:1 */
 /* Tag di servizio: più piccoli e discreti */
 .pl-cats { max-width: 40%; gap: 6px; }
 .pl-cats span { font: 500 12px/1 var(--font-body); padding: 6px 10px; border-color: color-mix(in srgb, currentColor 40%, transparent); }
