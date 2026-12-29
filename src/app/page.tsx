@@ -37,7 +37,7 @@ export default async function Home() {
           </p>
           <div className="ctas pc-reveal" style={vars({ "--i": 3 })}>
             <Link className="pc-btn pc-btn--accent" href="/contatti">
-              Raccontaci la tua idea <span className="pc-btn__arrow">→</span>
+              Raccontaci la tua idea <span className="pc-btn__arrow" aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
@@ -59,7 +59,7 @@ export default async function Home() {
               sappiamo quanta fatica c’è dietro un buon risultato. Nel 2026 abbiamo deciso di metterla in vetrina.
             </p>
             <Link className="pc-btn" href="/chi-siamo">
-              Leggi di più: Chi siamo <span className="pc-btn__arrow">→</span>
+              Leggi di più: Chi siamo <span className="pc-btn__arrow" aria-hidden="true">→</span>
             </Link>
           </div>
         </div>

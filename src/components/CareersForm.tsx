@@ -191,7 +191,7 @@ export function CareersForm({ areas: AREAS, phone: PHONE }: { areas: readonly st
             </>
           ) : (
             <>
-              Invia la candidatura <span className="pc-btn__arrow">→</span>
+              Invia la candidatura <span className="pc-btn__arrow" aria-hidden="true">→</span>
             </>
           )}
         </button>

@@ -188,7 +188,7 @@ export function ContactForm({
             </>
           ) : (
             <>
-              Invia la richiesta <span className="pc-btn__arrow">→</span>
+              Invia la richiesta <span className="pc-btn__arrow" aria-hidden="true">→</span>
             </>
           )}
         </button>

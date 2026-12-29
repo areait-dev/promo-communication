@@ -44,8 +44,8 @@ export default async function Progetto({ params }: { params: Promise<{ slug: str
       next={next.name}
       prevHref={projHref(prev.id)}
       nextHref={projHref(next.id)}
-      prevLabel="← Progetto precedente"
-      nextLabel="Progetto successivo →"
+      prevLabel="Progetto precedente"
+      nextLabel="Progetto successivo"
     />
   );
   const meta = (
@@ -86,7 +86,7 @@ export default async function Progetto({ params }: { params: Promise<{ slug: str
   }
   const back = (
     <Link className="pj-back pc-reveal" href="/portfolio">
-      ← Tutti i progetti
+      <span aria-hidden="true">←</span> Tutti i progetti
     </Link>
   );
 
