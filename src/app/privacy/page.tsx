@@ -129,9 +129,8 @@ export default async function Privacy() {
             </li>
             <li>
               <strong>Google Tag Manager</strong> (di terza parte): è lo strumento con cui il sito gestisce eventuali strumenti di
-              misurazione. Quando apri una pagina, il tuo browser si collega ai server di Google per caricarlo. Per impostazione
-              predefinita il consenso a cookie di analisi e di pubblicità è negato: finché non lo dai, quegli strumenti non salvano cookie.
-              Maggiori informazioni nella{" "}
+              misurazione e di marketing. Viene caricato dai server di Google solo dopo che hai premuto “Accetta” nel banner: prima, e se
+              rifiuti, il tuo browser non si collega a Google per questo. Maggiori informazioni nella{" "}
               <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
                 privacy policy di Google
               </a>
@@ -139,9 +138,9 @@ export default async function Privacy() {
             </li>
             <li>
               <strong>Mappa di Google</strong> (di terza parte), nelle pagine <Link href="/contatti">Contatti</Link>, Lavora con noi e
-              dei servizi: viene caricata da Google Maps solo se hai premuto “Accetta” nel banner dei cookie oppure “Carica la mappa”.
-              Caricandola, Google può impostare propri cookie e raccogliere dati sulla tua visita secondo la propria informativa. Il sito
-              non ha un controllo diretto su questi cookie: ti invitiamo a leggere la{" "}
+              dei servizi: viene caricata da Google Maps solo se premi “Carica la mappa”. Caricandola, Google può impostare propri cookie
+              e raccogliere dati sulla tua visita secondo la propria informativa. Il sito non ha un controllo diretto su questi cookie:
+              ti invitiamo a leggere la{" "}
               <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
                 privacy policy di Google
               </a>
