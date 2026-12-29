@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { MainView } from "@/components/MainView";
 import { Behaviors } from "@/components/Behaviors";
 import { CookieBanner } from "@/components/CookieBanner";
+import { GoogleTagManager } from "@/components/GoogleTagManager";
 import { PreviewBar } from "@/components/PreviewBar";
 import { Suspense } from "react";
 import { HOME_DESC, HOME_TITLE, OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/seo";
@@ -38,10 +39,8 @@ export const viewport: Viewport = {
   themeColor: "#001a6f",
 };
 
-// Google Tag Manager: solo in produzione (non in locale né sullo stage, per non sporcare i dati).
-// Il consenso parte NEGATO per analisi e pubblicità (Consent Mode): finché non c'è un banner che lo conceda, i tag Google che lo rispettano non salvano cookie.
-const GTM_ID = "GTM-N49MLKQV";
-const gtmScript = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});try{var c=JSON.parse(localStorage.getItem('pc-consent')||'null');if(c&&c.v==='granted'&&Date.now()-c.t<15724800000)gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'})}catch(e){}(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f)})(window,document,'script','dataLayer','${GTM_ID}')`;
+// Google Tag Manager: solo in produzione (non in locale né sullo stage, per non sporcare i dati) e solo dopo il consenso
+// (vedi GoogleTagManager). Niente script nel <head> e niente iframe <noscript>: senza JavaScript non c'è modo di acconsentire.
 const withGtm = process.env.NODE_ENV === "production" && !isPreview;
 
 // Prima del primo paint: classe .js (abilita lo stato iniziale dei reveal), tema e, con prefers-reduced-motion, la classe
@@ -54,7 +53,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="it" data-theme="light" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: initScript }} />
-        {withGtm && <script dangerouslySetInnerHTML={{ __html: gtmScript }} />}
         <JsonLd data={siteGraph(contact)} />
       </head>
       <body className={`pc ${outfit.variable} ${funnel.variable} ${caveat.variable}`}>
@@ -79,6 +77,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <PreviewBar />
         </Suspense>
         <CookieBanner />
+        {withGtm && <GoogleTagManager />}
       </body>
     </html>
   );
