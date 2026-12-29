@@ -68,6 +68,11 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             </clipPath>
           </defs>
         </svg>
+        {/* primi due elementi raggiungibili con Tab: il salto al contenuto e, finche' non si sceglie, il banner cookie */}
+        <a className="skip" href="#main">
+          Vai al contenuto
+        </a>
+        <CookieBanner />
         <Header />
         <MainView>{children}</MainView>
         <div id="foot">
@@ -78,7 +83,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense fallback={null}>
           <PreviewBar />
         </Suspense>
-        <CookieBanner />
       </body>
     </html>
   );

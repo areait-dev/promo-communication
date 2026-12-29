@@ -87,9 +87,6 @@ export function Header() {
 
   return (
     <>
-      <a className="skip" href="#main">
-        Vai al contenuto
-      </a>
       <header className={"hdr" + (scrolled ? " scrolled" : "")} id="hdr">
         <div className="wrap">
           <Link href="/" aria-label="PromoCommunication, torna alla home">
