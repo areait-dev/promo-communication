@@ -17,11 +17,11 @@ export const generateMetadata = (): Promise<Metadata> => seoMeta({
  * Adattata dall'informativa di Promotergroup S.p.A. (promotergroup.eu, ultimo aggiornamento 10/01/2022): PromoCommunication è la
  * divisione marketing di Promotergroup e non ha una P.IVA propria, quindi il Titolare resta Promotergroup S.p.A.
  * Sono state tolte le parti che riguardano funzioni che questo sito non ha (commenti, account, login, Gravatar) e descritto ciò che
- * il sito fa davvero: form di contatto e candidatura, localStorage per il tema, mappa di Google nella pagina Contatti.
+ * il sito fa davvero: form di contatto e candidatura, localStorage per il tema, mappa di Google accanto ai moduli (caricata solo su richiesta, vedi ContactMap).
  * NB: con Google Tag Manager (GTM-N49MLKQV) attivo in produzione, se nel container si aggiungono tag di analisi o marketing serve un banner di consenso e va aggiornato l’elenco qui sotto.
  * TODO (da far verificare a chi segue la privacy di Promotergroup): tempi di conservazione, fornitori elencati, eventuali trasferimenti extra UE.
  */
-const UPDATED = "24/11/2026";
+const UPDATED = "29/12/2026";
 
 export default async function Privacy() {
   const { email: EMAIL, phone: PHONE, address: ADDRESS } = (await getContent()).contact;
@@ -129,18 +129,18 @@ export default async function Privacy() {
             </li>
             <li>
               <strong>Google Tag Manager</strong> (di terza parte): è lo strumento con cui il sito gestisce eventuali strumenti di
-              misurazione. Quando apri una pagina, il tuo browser si collega ai server di Google per caricarlo. Per impostazione
-              predefinita il consenso a cookie di analisi e di pubblicità è negato: finché non lo dai, quegli strumenti non salvano cookie.
-              Maggiori informazioni nella{" "}
+              misurazione e di marketing. Viene caricato dai server di Google solo dopo che hai premuto “Accetta” nel banner: prima, e se
+              rifiuti, il tuo browser non si collega a Google per questo. Maggiori informazioni nella{" "}
               <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
                 privacy policy di Google
               </a>
               .
             </li>
             <li>
-              <strong>Mappa di Google</strong> (di terza parte), solo nella pagina <Link href="/contatti">Contatti</Link>: la mappa è
-              incorporata da Google Maps e, caricandola, Google può impostare propri cookie e raccogliere dati sulla tua visita secondo la
-              propria informativa. Il sito non ha un controllo diretto su questi cookie: ti invitiamo a leggere la{" "}
+              <strong>Mappa di Google</strong> (di terza parte), nelle pagine <Link href="/contatti">Contatti</Link>, Lavora con noi e
+              dei servizi: viene caricata da Google Maps solo se premi “Carica la mappa”. Caricandola, Google può impostare propri cookie
+              e raccogliere dati sulla tua visita secondo la propria informativa. Il sito non ha un controllo diretto su questi cookie:
+              ti invitiamo a leggere la{" "}
               <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
                 privacy policy di Google
               </a>
