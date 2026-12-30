@@ -192,6 +192,8 @@ export function Accordion({ services: SERVICES, acc: ACC }: { services: Service[
                 aria-selected={i === open}
                 aria-controls={`accb-${i}`}
                 id={`acct-${i}`}
+                // col focus sulla selezionata il testo e' visibility: hidden (site.css): il nome va dato qui
+                aria-label={s.name}
                 tabIndex={i === open ? 0 : -1}
                 onClick={() => select(i)}
                 onKeyDown={(e) => onKey(e, i)}
